@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+ <h1>head</h1>
+<p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Adipisci commodi deleniti deserunt doloribus eos ex in magni modi molestias mollitia nemo numquam, officia repudiandae sed totam ullam, ut vero vitae!</p>
+<button id="btn">click me</button>
+
+<script src="assets/lib/jquery.js"></script>
+
+<script>
+
+    var http=new XMLHttpRequest();
+
+    $('#btn').on('click',function (){
+        http.open('GET','https://jsonplaceholder.typicode.com/posts');
+        http.send();
+        http.onreadystatechange=function (){
+            if(http.readyState===4){
+                console.log(http.responseText)
+            }
+
+        }
+
+
+    })
+</script>
+</body>
+</html>
