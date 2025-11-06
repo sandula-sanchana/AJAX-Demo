@@ -39,18 +39,26 @@
     //
     //
     // })
+    var p=$('#content');
 
     $('#btn').on('click',function (){
+        console.log("start")
           $.ajax({
               url: 'https://jsonplaceholder.typicode.com/posts',
               method:'GET',
+              async:false,// make this sync(block)
               success:function (response){//catch the response
                   console.log(response)
+                  for (var i = 0; i < response.length; i++) {
+                      p.append('<h3>' + response[i].title + '</h3>');
+                      p.append('<p>' + response[i].body + '</p>');
+                  }
               },
               error:function (){
                   console.log("error occurred while fetching data")
               }
           })
+        console.log("end")
     })
 
 </script>
