@@ -9,24 +9,51 @@
 <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Adipisci commodi deleniti deserunt doloribus eos ex in magni modi molestias mollitia nemo numquam, officia repudiandae sed totam ullam, ut vero vitae!</p>
 <button id="btn">click me</button>
 
+ <div id="content"></div>
+
 <script src="assets/lib/jquery.js"></script>
 
 <script>
 
-    var http=new XMLHttpRequest();
+
+    // var p=$('#content');
+    //
+    // $('#btn').on('click',function (){
+    //     var http=new XMLHttpRequest();
+    //     http.open('GET','https://jsonplaceholder.typicode.com/posts');
+    //     http.send();
+    //     http.onreadystatechange=function (){
+    //         if(http.readyState===4 && http.status===200){// client request and the response is good-200
+    //             var n=JSON.parse(http.responseText);
+    //            for(var i=0;i<n.length;i++){
+    //                p.append('<h3>'+n[i].title+'</h3><p>'+'<p>'+n[i].body+'</p>')
+    //            }
+    //
+    //         }else if(http.readyState===4 && http.status!==200){
+    //            console.log("error")
+    //         }else if( http.readyState<4){
+    //            console.log("loading")
+    //         }
+    //
+    //     }
+    //
+    //
+    // })
 
     $('#btn').on('click',function (){
-        http.open('GET','https://jsonplaceholder.typicode.com/posts');
-        http.send();
-        http.onreadystatechange=function (){
-            if(http.readyState===4 && http.status===200){
-                console.log(http.responseText)
-            }
-
-        }
-
-
+          $.ajax({
+              url: 'https://jsonplaceholder.typicode.com/posts',
+              method:'GET',
+              success:function (response){//catch the response
+                  console.log(response)
+              },
+              error:function (){
+                  console.log("error occurred while fetching data")
+              }
+          })
     })
+
 </script>
+
 </body>
 </html>
